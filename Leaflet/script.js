@@ -10,24 +10,36 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // OpenStreetMap tile layer
-    L.tileLayer(
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-        maxZoom: 19,
-        attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }
-    ).addTo(map);
-
+   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+    }).addTo(map);
 
     /* ========================================
        2. PINNED LOCATIONS
     ======================================== */
 
     const locations = [
-
         {
             id: "1",
+            name: "Manolo Fortich Plaza",
+            description: "Public plaza in Manolo Fortich.",
+            lat: 8.36626,
+            lng: 124.86625,
+            zoom: 18,
+            type: "park"
+        },
+        {
+            id: "2",
+            name: "7-Eleven Tankulan",
+            description: "Convenience store along Sayre Highway in Tankulan.",
+            lat: 8.367523,
+            lng: 124.865108,
+            zoom: 18,
+            type: "store"
+        },
+        {
+            id: "3",
             name: "Northern Bukidnon State College",
             description: "Educational institution in Manolo Fortich, Bukidnon.",
             lat: 8.3601644,
@@ -35,28 +47,71 @@ document.addEventListener("DOMContentLoaded", function () {
             zoom: 18,
             type: "school"
         },
-
         {
-            id: "2",
+            id: "4",
+            name: "Manolo Fortich National High School",
+            description: "Public secondary school in Tankulan.",
+            lat: 8.36911,
+            lng: 124.86279,
+            zoom: 18,
+            type: "school"
+        },
+        {
+            id: "5",
+            name: "Manolo Fortich Central Elementary School",
+            description: "Public elementary school in Tankulan.",
+            lat: 8.3693917,
+            lng: 124.8643326,
+            zoom: 18,
+            type: "school"
+        },
+        {
+            id: "6",
+            name: "Vertex",
+            description: "Local business in Manolo Fortich.",
+            lat: 8.3678,
+            lng: 124.8663,
+            zoom: 18,
+            type: "business"
+        },
+        {
+            id: "7",
+            name: "Immaculate Conception Parish Church",
+            description: "Catholic parish church in Manolo Fortich.",
+            lat: 8.3685939,
+            lng: 124.865791,
+            zoom: 18,
+            type: "church"
+        },
+        {
+            id: "8",
+            name: "Manolo Fortich Municipal Hall",
+            description: "Local government center in Tankulan.",
+            lat: 8.37173,
+            lng: 124.85643,
+            zoom: 18,
+            type: "government"
+        },
+        {
+            id: "9",
+            name: "Colex Gas Station",
+            description: "Colex fuel station along Sayre Highway in Tankulan.",
+            lat: 8.3701593,
+            lng: 124.8581071,
+            zoom: 18,
+            type: "gas-station"
+        },
+        {
+            id: "10",
             name: "Jollibee Manolo Fortich",
-            description: "Jollibee branch in Manolo Fortich, Bukidnon.",
+            description: "Jollibee branch in Manolo Fortich.",
             lat: 8.3674375,
             lng: 124.8654375,
             zoom: 18,
             type: "restaurant"
-        },
-
-        {
-            id: "3",
-            name: "Our Lady of Immaculate Conception Parish Church",
-            description: "Roman Catholic church in Manolo Fortich, Bukidnon.",
-            lat: 8.368593888447721,
-            lng: 124.86579096119075,
-            zoom: 18,
-            type: "church"
         }
-
     ];
+
 
 
     /* ========================================
@@ -156,9 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Create marker
         const marker = L.marker(
             [location.lat, location.lng],
-            {
-                icon: selectedIcon
-            }
+            selectedIcon ? { icon: selectedIcon } : {}
         ).addTo(map);
 
 
